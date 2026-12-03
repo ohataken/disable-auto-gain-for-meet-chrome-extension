@@ -6,6 +6,9 @@
   function report(stream) {
     try {
       for (const track of stream.getAudioTracks()) {
+        const s = track.getSettings ? track.getSettings() : {};
+        console.info(TAG, 'Microphone opened:', track.label || '(no label)',
+          '/ autoGainControl =', s.autoGainControl);
       }
     } catch (_) {}
     return stream;
