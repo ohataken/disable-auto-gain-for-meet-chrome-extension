@@ -13,6 +13,10 @@
     return a;
   }
 
+  function fixConstraints(constraints) {
+    return constraints;
+  }
+
   function report(stream) {
     try {
       for (const track of stream.getAudioTracks()) {
