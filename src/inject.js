@@ -14,6 +14,8 @@
   }
 
   function fixConstraints(constraints) {
+    if (!constraints || typeof constraints !== 'object') return constraints;
+    if (!('audio' in constraints)) return constraints;
     return constraints;
   }
 
