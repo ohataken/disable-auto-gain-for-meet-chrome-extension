@@ -3,6 +3,10 @@
 
   const TAG = '[disable auto gain for meet]';
 
+  function fixAudio(audio) {
+    return audio;
+  }
+
   function report(stream) {
     try {
       for (const track of stream.getAudioTracks()) {
