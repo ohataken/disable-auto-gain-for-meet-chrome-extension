@@ -24,6 +24,9 @@
     if (Array.isArray(a.advanced)) {
       a.advanced = a.advanced.map(forceOffIfPresent);
     }
+    if (a.mandatory && typeof a.mandatory === 'object') {
+      a.mandatory = forceOffIfPresent(a.mandatory);
+    }
     return a;
   }
 
