@@ -71,7 +71,8 @@
     const orig = navigator[name];
     if (typeof orig === 'function') {
       navigator[name] = function (constraints, onSuccess, onError) {
-        return orig.call(this, fixConstraints(constraints), onSuccess, onError);
+        return orig.call(this, fixConstraints(constraints),
+          (stream) => onSuccess && onSuccess(report(stream)), onError);
       };
     }
   }
