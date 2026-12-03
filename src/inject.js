@@ -18,7 +18,7 @@
     if (audio === true) return { autoGainControl: false };
     if (typeof audio !== 'object') return audio;
 
-    const a = { ...audio };
+    const a = forceOffIfPresent(audio);
     a.autoGainControl = false;
     return a;
   }
