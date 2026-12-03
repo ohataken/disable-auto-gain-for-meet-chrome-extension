@@ -67,5 +67,14 @@
     };
   }
 
+  for (const name of ['getUserMedia', 'webkitGetUserMedia']) {
+    const orig = navigator[name];
+    if (typeof orig === 'function') {
+      navigator[name] = function (constraints, onSuccess, onError) {
+        return orig.call(this, constraints, onSuccess, onError);
+      };
+    }
+  }
+
   console.info(TAG, 'Enabled: disabling microphone auto gain control on this page');
 })();
