@@ -60,6 +60,9 @@
   if (window.MediaStreamTrack && MediaStreamTrack.prototype.applyConstraints) {
     const origApply = MediaStreamTrack.prototype.applyConstraints;
     MediaStreamTrack.prototype.applyConstraints = function applyConstraints(constraints) {
+      if (this.kind === 'audio') {
+        constraints = fixAudio(constraints === undefined ? true : constraints);
+      }
       return origApply.call(this, constraints);
     };
   }
