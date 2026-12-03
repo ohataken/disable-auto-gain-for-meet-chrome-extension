@@ -5,6 +5,7 @@
   const AGC_KEYS = ['autoGainControl', 'googAutoGainControl', 'googAutoGainControl2'];
 
   if (window.__meetAgcOffInstalled) return;
+  Object.defineProperty(window, '__meetAgcOffInstalled', { value: true });
 
   function forceOffIfPresent(obj) {
     if (!obj || typeof obj !== 'object') return obj;
