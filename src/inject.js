@@ -20,6 +20,10 @@
 
     const a = forceOffIfPresent(audio);
     a.autoGainControl = false;
+
+    if (Array.isArray(a.advanced)) {
+      a.advanced = a.advanced.map(forceOffIfPresent);
+    }
     return a;
   }
 
