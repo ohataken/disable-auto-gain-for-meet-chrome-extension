@@ -5,6 +5,8 @@
   "description": "Prevents Google Meet from automatically changing the microphone input volume by disabling autoGainControl.",
   "content_scripts": [
     {
+      "matches": [
+      ]
     }
   ]
 }
