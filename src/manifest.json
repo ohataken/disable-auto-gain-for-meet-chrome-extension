@@ -1,5 +1,6 @@
 {
   "manifest_version": 3,
   "name": "disable auto gain for meet",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "description": "Prevents Google Meet from automatically changing the microphone input volume by disabling autoGainControl."
 }
