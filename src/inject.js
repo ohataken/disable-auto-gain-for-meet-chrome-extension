@@ -4,6 +4,8 @@
   const TAG = '[disable auto gain for meet]';
   const AGC_KEYS = ['autoGainControl', 'googAutoGainControl', 'googAutoGainControl2'];
 
+  if (window.__meetAgcOffInstalled) return;
+
   function forceOffIfPresent(obj) {
     if (!obj || typeof obj !== 'object') return obj;
     const copy = { ...obj };
