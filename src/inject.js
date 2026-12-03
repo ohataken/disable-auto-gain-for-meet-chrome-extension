@@ -7,7 +7,10 @@
     if (audio === undefined || audio === null || audio === false) return audio;
     if (audio === true) return { autoGainControl: false };
     if (typeof audio !== 'object') return audio;
-    return audio;
+
+    const a = { ...audio };
+    a.autoGainControl = false;
+    return a;
   }
 
   function report(stream) {
