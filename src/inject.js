@@ -2,6 +2,7 @@
   'use strict';
 
   const TAG = '[disable auto gain for meet]';
+  const AGC_KEYS = ['autoGainControl', 'googAutoGainControl', 'googAutoGainControl2'];
 
   function fixAudio(audio) {
     if (audio === undefined || audio === null || audio === false) return audio;
