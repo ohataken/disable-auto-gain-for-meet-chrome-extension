@@ -27,6 +27,9 @@
     if (a.mandatory && typeof a.mandatory === 'object') {
       a.mandatory = forceOffIfPresent(a.mandatory);
     }
+    if (Array.isArray(a.optional)) {
+      a.optional = a.optional.map(forceOffIfPresent);
+    }
     return a;
   }
 
