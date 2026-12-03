@@ -4,6 +4,7 @@
   const TAG = '[disable auto gain for meet]';
 
   function fixAudio(audio) {
+    if (audio === undefined || audio === null || audio === false) return audio;
     return audio;
   }
 
