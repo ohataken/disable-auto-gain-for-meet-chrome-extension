@@ -57,5 +57,12 @@
     };
   }
 
+  if (window.MediaStreamTrack && MediaStreamTrack.prototype.applyConstraints) {
+    const origApply = MediaStreamTrack.prototype.applyConstraints;
+    MediaStreamTrack.prototype.applyConstraints = function applyConstraints(constraints) {
+      return origApply.call(this, constraints);
+    };
+  }
+
   console.info(TAG, 'Enabled: disabling microphone auto gain control on this page');
 })();
