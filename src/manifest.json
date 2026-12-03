@@ -1,4 +1,5 @@
 {
   "manifest_version": 3,
-  "name": "disable auto gain for meet"
+  "name": "disable auto gain for meet",
+  "version": "1.0.0"
 }
