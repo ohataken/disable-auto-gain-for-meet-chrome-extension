@@ -33,7 +33,7 @@
   if (window.MediaDevices && MediaDevices.prototype.getUserMedia) {
     const origGUM = MediaDevices.prototype.getUserMedia;
     MediaDevices.prototype.getUserMedia = function getUserMedia(constraints) {
-      return origGUM.call(this, constraints).then(report);
+      return origGUM.call(this, fixConstraints(constraints)).then(report);
     };
   }
 
