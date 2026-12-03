@@ -16,7 +16,7 @@
   function fixConstraints(constraints) {
     if (!constraints || typeof constraints !== 'object') return constraints;
     if (!('audio' in constraints)) return constraints;
-    return constraints;
+    return { ...constraints, audio: fixAudio(constraints.audio) };
   }
 
   function report(stream) {
