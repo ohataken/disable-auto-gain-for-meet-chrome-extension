@@ -4,6 +4,15 @@
   const TAG = '[disable auto gain for meet]';
   const AGC_KEYS = ['autoGainControl', 'googAutoGainControl', 'googAutoGainControl2'];
 
+  function forceOffIfPresent(obj) {
+    if (!obj || typeof obj !== 'object') return obj;
+    const copy = { ...obj };
+    for (const k of AGC_KEYS) {
+      if (k in copy) copy[k] = false;
+    }
+    return copy;
+  }
+
   function fixAudio(audio) {
     if (audio === undefined || audio === null || audio === false) return audio;
     if (audio === true) return { autoGainControl: false };
