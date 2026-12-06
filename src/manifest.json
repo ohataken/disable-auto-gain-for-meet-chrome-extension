@@ -3,7 +3,7 @@
   "name": "Disable auto gain for Google Meet",
   "version": "1.0.0",
   "minimum_chrome_version": "111",
-  "description": "Prevents Google Meet from automatically changing the microphone input volume by disabling autoGainControl.",
+  "description": "Stop Google Meet from changing your microphone volume on its own, and keep your voice at the level you set.",
   "content_scripts": [
     {
       "matches": [
