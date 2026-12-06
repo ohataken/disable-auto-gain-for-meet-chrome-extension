@@ -31,8 +31,9 @@
     if (Array.isArray(a.advanced)) {
       a.advanced = a.advanced.map(forceOffIfPresent);
     }
-    if (a.mandatory && typeof a.mandatory === 'object') {
-      a.mandatory = { ...forceOffIfPresent(a.mandatory), googAutoGainControl: false };
+    if (legacy) {
+      const m = a.mandatory && typeof a.mandatory === 'object' ? a.mandatory : {};
+      a.mandatory = { ...forceOffIfPresent(m), googAutoGainControl: false };
     }
     if (Array.isArray(a.optional)) {
       a.optional = a.optional.map(forceOffIfPresent);
