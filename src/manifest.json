@@ -12,6 +12,7 @@
   },
   "action": {
     "default_icon": {
+      "16": "icons/icon_016.png",
       "32": "icons/icon_032.png"
     }
   },
