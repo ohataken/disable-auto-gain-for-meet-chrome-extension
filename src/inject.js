@@ -22,7 +22,11 @@
     if (typeof audio !== 'object') return audio;
 
     const a = forceOffIfPresent(audio);
-    a.autoGainControl = false;
+    const legacy = 'mandatory' in a || 'optional' in a;
+
+    if (!legacy) {
+      a.autoGainControl = false;
+    }
 
     if (Array.isArray(a.advanced)) {
       a.advanced = a.advanced.map(forceOffIfPresent);
