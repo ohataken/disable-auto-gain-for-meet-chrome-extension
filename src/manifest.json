@@ -4,6 +4,8 @@
   "version": "1.0.0",
   "minimum_chrome_version": "111",
   "description": "Stop Google Meet from changing your microphone volume on its own, and keep your voice at the level you set.",
+  "icons": {
+  },
   "content_scripts": [
     {
       "matches": [
