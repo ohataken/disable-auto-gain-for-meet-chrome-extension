@@ -32,7 +32,7 @@
       a.advanced = a.advanced.map(forceOffIfPresent);
     }
     if (a.mandatory && typeof a.mandatory === 'object') {
-      a.mandatory = forceOffIfPresent(a.mandatory);
+      a.mandatory = { ...forceOffIfPresent(a.mandatory), googAutoGainControl: false };
     }
     if (Array.isArray(a.optional)) {
       a.optional = a.optional.map(forceOffIfPresent);
